@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: NHL Bulk Stats (Reports)
-  version: "1.0.0"
+  version: "1.0.1"
   description: Bulk season stats for skaters and goalies from api.nhle.com/stats/rest.
 servers:
   - url: https://api.nhle.com/stats/rest
@@ -93,6 +93,7 @@ paths:
     get:
       operationId: getReportConfig
       summary: Report config (field discovery)
+      description: Lists available reports and their column metadata so you can map fields.
       responses:
         "200":
           description: OK
@@ -100,6 +101,39 @@ paths:
             application/json:
               schema:
                 type: object
-                additionalProperties: true
+                properties:
+                  reports:
+                    type: array
+                    description: Known report definitions
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                          description: Report name (e.g., skater/summary)
+                        path:
+                          type: string
+                          description: Relative path (e.g., /en/skater/summary)
+                        columns:
+                          type: array
+                          description: Column metadata for this report
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: string
+                                description: Internal column id
+                              field:
+                                type: string
+                                description: API field key (e.g., goals, assists)
+                              dataType:
+                                type: string
+                                description: Data type (string/number/boolean/etc.)
+                            additionalProperties: true
+                      additionalProperties: true
+                additionalProperties: false
+components:
+  schemas: {}
+
 components:
   schemas: {}
